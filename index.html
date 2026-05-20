@@ -1,0 +1,606 @@
+<!--
+    مشروع تخرج / وظيفة فصلية: تصميم متجر إلكتروني تفاعلي للآلات الموسيقية (موسيقاتي)
+    إعداد الطالب: [اسم الطالب]
+    ملاحظة للأستاذ: تم تصميم الموقع كصفحة واحدة تفاعلية (SPA) لضمان السرعة وتجربة مستخدم ممتازة.
+-->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مشروع متجر موسيقاتي - موقع تفاعلي لبيع الآلات الموسيقية والإكسسوارات مع ميزات تفاعلية مميزة.">
+    <title>متجر موسيقاتي | مشروع ويب تفاعلي</title>
+    
+    <!-- خطوط جوجل لتحسين مظهر النصوص العربية والإنجليزية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة الأيقونات الشهيرة FontAwesome لإضافة لمسة جمالية للرموز -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- ربط ملف التنسيقات الخارجي CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- خلفيات ضوئية جمالية للموقع (تم إنشاؤها عبر CSS كدوائر متوهجة) -->
+    <div class="decor-orb orb-right"></div>
+    <div class="decor-orb orb-left"></div>
+
+    <!-- ========================================== -->
+    <!--  شريط التنقل العلوي (Header & Navigation)    -->
+    <!-- ========================================== -->
+    <header class="main-header">
+        <div class="container header-flex">
+            <!-- شعار الموقع مع أيقونة موسيقية مرسومة بـ SVG -->
+            <a href="#home" class="logo-area" onclick="navigateTo('home')">
+                <div class="logo-wrap">
+                    <svg viewBox="0 0 100 100" class="logo-svg">
+                        <defs>
+                            <!-- تدرج ألوان للشعار -->
+                            <linearGradient id="logo-colors" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#9c27b0" />
+                                <stop offset="100%" stop-color="#ffb300" />
+                            </linearGradient>
+                        </defs>
+                        <!-- مسار رسم الأيقونة الموسيقية (مفتاح صول مبسط) -->
+                        <path d="M50 15 C 38 15, 30 25, 30 35 C 30 45, 45 48, 45 60 C 45 70, 35 75, 35 80 C 35 85, 42 90, 50 90 C 58 90, 65 85, 65 80 C 65 75, 55 70, 55 60 C 55 48, 70 45, 70 35 C 70 25, 62 15, 50 15 Z" fill="url(#logo-colors)"/>
+                        <circle cx="43" cy="47" r="4" fill="#ffffff" />
+                        <circle cx="57" cy="42" r="4" fill="#ffffff" />
+                    </svg>
+                    <span class="logo-title">موسيقاتي</span>
+                </div>
+            </a>
+
+            <!-- القائمة الرئيسية للتنقل بين الصفحات (تظهر في الشاشات الكبيرة) -->
+            <nav class="desktop-nav" id="mainNavbar">
+                <a href="#home" class="nav-item active" onclick="navigateTo('home', event)">الرئيسية</a>
+                <a href="#store" class="nav-item" onclick="navigateTo('store', event)">المتجر</a>
+                <a href="#gifts" class="nav-item" onclick="navigateTo('gifts', event)">الهدايا</a>
+                <a href="#offers" class="nav-item" onclick="navigateTo('offers', event)">العروض الخاصة</a>
+                <a href="#about" class="nav-item" onclick="navigateTo('about', event)">من نحن</a>
+                <a href="#contact" class="nav-item" onclick="navigateTo('contact', event)">تواصل معنا</a>
+            </nav>
+
+            <!-- أيقونات التحكم: زر سلة المشتريات وزر القائمة للهواتف -->
+            <div class="control-icons">
+                <button class="cart-btn" onclick="toggleCart()" aria-label="عرض السلة">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <!-- شارة لعرض عدد السلع المضافة للسلة -->
+                    <span class="cart-count" id="cartBadgeCount">0</span>
+                </button>
+                <button class="menu-toggle-btn" onclick="toggleMobileMenu()" aria-label="فتح القائمة">
+                    <i class="fa-solid fa-bars" id="menuToggleIcon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- القائمة الجانبية المنسدلة للهواتف الذكية -->
+    <div class="mobile-navbar" id="mobileNavbar">
+        <a href="#home" class="mobile-nav-item active" onclick="navigateTo('home', event); toggleMobileMenu();">الرئيسية</a>
+        <a href="#store" class="mobile-nav-item" onclick="navigateTo('store', event); toggleMobileMenu();">المتجر</a>
+        <a href="#gifts" class="mobile-nav-item" onclick="navigateTo('gifts', event); toggleMobileMenu();">الهدايا</a>
+        <a href="#offers" class="mobile-nav-item" onclick="navigateTo('offers', event); toggleMobileMenu();">العروض الخاصة</a>
+        <a href="#about" class="mobile-nav-item" onclick="navigateTo('about', event); toggleMobileMenu();">من نحن</a>
+        <a href="#contact" class="mobile-nav-item" onclick="navigateTo('contact', event); toggleMobileMenu();">تواصل معنا</a>
+    </div>
+
+    <!-- ========================================== -->
+    <!--  الحاوية الأساسية لمحتويات الصفحات          -->
+    <!-- ========================================== -->
+    <main class="page-container">
+        
+        <!-- ========================================== -->
+        <!--  ١. الصفحة الرئيسية (Home Section)          -->
+        <!-- ========================================== -->
+        <section id="home" class="site-section active">
+            <div class="container">
+                <!-- قسم الواجهة والترحيب (Hero Area) -->
+                <div class="hero-block">
+                    <div class="hero-text-side">
+                        <div class="project-tag">✨ مشروع مادة تصميم مواقع الويب</div>
+                        <h1 class="hero-main-title">اعزف لحنك الخاص مع <span class="highlight-text">موسيقاتي</span></h1>
+                        <p class="hero-paragraph">مرحباً بكم في متجر موسيقاتي الافتراضي. نوفر لكم تشكيلة مميزة من الآلات الشرقية والغربية ومعدات التسجيل بجودة ممتازة لتلبي شغف العازفين والمبتدئين.</p>
+                        <div class="hero-buttons">
+                            <button class="std-btn btn-fill" onclick="navigateTo('store')">تصفح المنتجات الآن</button>
+                            <button class="std-btn btn-border" onclick="navigateTo('offers')">مشاهدة العروض</button>
+                        </div>
+                    </div>
+                    <div class="hero-visual-side">
+                        <!-- لوحة تمثيلية للآلة والذبذبات لتزيين الصفحة الرئيسية -->
+                        <div class="aesthetic-hero-card">
+                            <div class="decor-soundwave">
+                                <span class="wave-pillar p-1"></span>
+                                <span class="wave-pillar p-2"></span>
+                                <span class="wave-pillar p-3"></span>
+                                <span class="wave-pillar p-4"></span>
+                                <span class="wave-pillar p-5"></span>
+                            </div>
+                            <div class="hero-center-art">
+                                <i class="fa-solid fa-guitar main-instrument-icon"></i>
+                                <i class="fa-solid fa-music decor-note-1"></i>
+                                <i class="fa-solid fa-sliders decor-note-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إحصائيات سريعة للتحفيز البصري (تتحرك الأرقام ديناميكياً بالجافا سكريبت) -->
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <i class="fa-solid fa-guitar"></i>
+                        <h3 class="counter-number" data-target="1500">+٠</h3>
+                        <p>آلة تم بيعها</p>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-face-smile"></i>
+                        <h3 class="counter-number" data-target="5000">+٠</h3>
+                        <p>موسيقي سعيد</p>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                        <h3 class="counter-number" data-target="4.9">٠.٠</h3>
+                        <p>معدل التقييم العام</p>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <h3 class="counter-number" data-target="15">+٠</h3>
+                        <p>شريك وموزع معتمد</p>
+                    </div>
+                </div>
+
+                <!-- استعراض الفئات للوصول السريع -->
+                <div class="sub-header text-center">
+                    <h2 class="sub-section-title">تصفح فئات الآلات الموسيقية</h2>
+                </div>
+                <div class="quick-categories">
+                    <div class="category-card" onclick="navigateToStoreWithCategory('oud')">
+                        <i class="fa-solid fa-music"></i>
+                        <h3>الآلات الشرقية (العود)</h3>
+                        <p>أعواد خشبية متميزة بنغمات ورنين أصيل.</p>
+                    </div>
+                    <div class="category-card" onclick="navigateToStoreWithCategory('guitar')">
+                        <i class="fa-solid fa-guitar"></i>
+                        <h3>القيثارات (الجيتار)</h3>
+                        <p>تشكيلة كلاسيكية وكهربائية للمحترفين والمبتدئين.</p>
+                    </div>
+                    <div class="category-card" onclick="navigateToStoreWithCategory('piano')">
+                        <i class="fa-solid fa-keyboard"></i>
+                        <h3>البيانو والكيبورد</h3>
+                        <p>أجهزة كيبورد رقمية ومفاتيح ذات حساسية لمس عالية.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!--  ٢. المتجر الإلكتروني (Store Section)        -->
+        <!-- ========================================== -->
+        <section id="store" class="site-section">
+            <div class="container">
+                <!-- اللوحة الترويجية التفاعلية للآلة الموسيقية (الرسم الترويجي) -->
+                <!-- تم تصميمها كلوحة نغمات تعزف أصواتاً وترسم خطوطاً تفاعلية على الكانفاس -->
+                <div class="interactive-promo-panel">
+                    <div class="panel-instructions">
+                        <span class="mini-badge">تفاعل وحيوية</span>
+                        <h2>اللوحة التفاعلية (المشروع الترويجي)</h2>
+                        <p>اضغط على المفاتيح الموسيقية في الأسفل لتشغيل نغمة حقيقية، أو حرك الماوس فوق مساحة الرسم لإثارة أمواج الصوت!</p>
+                        
+                        <!-- أزرار عزف نغمات السلم الموسيقي (Do Re Mi) -->
+                        <div class="piano-keyboard">
+                            <button class="piano-key" data-sound="1"><span>دو (Do)</span></button>
+                            <button class="piano-key" data-sound="2"><span>ري (Re)</span></button>
+                            <button class="piano-key" data-sound="3"><span>مي (Mi)</span></button>
+                            <button class="piano-key" data-sound="4"><span>فا (Fa)</span></button>
+                            <button class="piano-key" data-sound="5"><span>صول (Sol)</span></button>
+                            <button class="piano-key" data-sound="6"><span>لا (La)</span></button>
+                            <button class="piano-key" data-sound="7"><span>سي (Si)</span></button>
+                        </div>
+                    </div>
+                    
+                    <!-- مساحة الرسم المتحرك التفاعلي (HTML5 Canvas) -->
+                    <div class="canvas-box">
+                        <canvas id="visualizerCanvas"></canvas>
+                        <span class="canvas-tip">حرك المؤشر هنا لإثارة أمواج النغمات 🎵</span>
+                    </div>
+                </div>
+
+                <!-- أدوات التصفية والبحث في المتجر -->
+                <div class="store-controls">
+                    <!-- حقل البحث الفوري -->
+                    <div class="search-wrapper">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput" placeholder="ابحث عن آلة معينة (مثال: عود، جيتار)..." onkeyup="filterProducts()">
+                    </div>
+                    <!-- أزرار تصفية الفئات -->
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-category="all" onclick="setProductCategory('all')">الكل</button>
+                        <button class="filter-btn" data-category="oud" onclick="setProductCategory('oud')">العود الشرقي</button>
+                        <button class="filter-btn" data-category="guitar" onclick="setProductCategory('guitar')">القيثارات</button>
+                        <button class="filter-btn" data-category="piano" onclick="setProductCategory('piano')">البيانو والأورج</button>
+                        <button class="filter-btn" data-category="drums" onclick="setProductCategory('drums')">الطبول والإيقاع</button>
+                        <button class="filter-btn" data-category="studio" onclick="setProductCategory('studio')">معدات هندسة الصوت</button>
+                    </div>
+                </div>
+
+                <!-- شبكة عرض المنتجات (يتم تعبئتها ديناميكياً بالجافا سكريبت) -->
+                <div class="products-layout-grid" id="productsGrid">
+                    <!-- سيتم توليد بطاقات السلع هنا برمجياً -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!--  ٣. قسم الهدايا والكوبونات (Gifts Section)   -->
+        <!-- ========================================== -->
+        <section id="gifts" class="site-section">
+            <div class="container">
+                <div class="section-title-wrap text-center">
+                    <h2>بطاقات الإهداء وكوبونات الهدايا</h2>
+                    <p>أرسل بطاقة مشحونة لأصدقائك ليتسوقوا آلتهم المفضلة بأنفسهم، أو اختر بعض الإكسسوارات المميزة.</p>
+                </div>
+
+                <h3 class="inner-title"><i class="fa-solid fa-gift"></i> الكوبونات الرقمية الجاهزة للإرسال</h3>
+                <div class="gifts-vouchers-layout">
+                    <!-- بطاقة كوبون 50 دولار -->
+                    <div class="voucher-card v-silver">
+                        <div class="v-card-inner">
+                            <span class="v-badge">فضي متميز</span>
+                            <div class="v-amount">٥٠ $</div>
+                            <p>كوبون رقمي للشراء من المتجر وتوصيل الكود عبر البريد</p>
+                            <button class="std-btn btn-fill" onclick="addGiftToCart('coupon-50', 'كوبون هدية بقيمة 50 دولار', 50, 'silver')">شراء الكوبون</button>
+                        </div>
+                    </div>
+                    <!-- بطاقة كوبون 100 دولار -->
+                    <div class="voucher-card v-gold">
+                        <div class="v-card-inner">
+                            <span class="v-badge">ذهبي فاخر</span>
+                            <div class="v-amount">١٠٠ $</div>
+                            <p>كوبون رقمي مميز مع كرت إهداء مطبوع وتوصيل سريع</p>
+                            <button class="std-btn btn-fill" onclick="addGiftToCart('coupon-100', 'كوبون هدية بقيمة 100 دولار', 100, 'gold')">شراء الكوبون</button>
+                        </div>
+                    </div>
+                    <!-- بطاقة كوبون 250 دولار -->
+                    <div class="voucher-card v-platinum">
+                        <div class="v-card-inner">
+                            <span class="v-badge">بلاتينيوم ملكي</span>
+                            <div class="v-amount">٢٥٠ $</div>
+                            <p>بطاقة شراء فاخرة تأتي في صندوق خشبي أنيق مع شحن مجاني</p>
+                            <button class="std-btn btn-fill" onclick="addGiftToCart('coupon-250', 'كوبون هدية بقيمة 250 دولار', 250, 'platinum')">شراء الكوبون</button>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="inner-title" style="margin-top: 50px;"><i class="fa-solid fa-sliders"></i> إكسسوارات وهدايا إضافية</h3>
+                <!-- شبكة عرض إكسسوارات الهدايا -->
+                <div class="products-layout-grid" id="accessoriesGrid">
+                    <!-- تعبأ ديناميكياً عبر الجافا سكريبت -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!--  ٤. قسم العروض الخاصة (Offers Section)      -->
+        <!-- ========================================== -->
+        <section id="offers" class="site-section">
+            <div class="container">
+                <!-- بانر العروض مع عداد تنازلي نشط -->
+                <div class="special-offers-banner">
+                    <div class="banner-text-details">
+                        <span class="badge-alert"><i class="fa-solid fa-circle-exclamation"></i> عرض لفترة محدودة</span>
+                        <h2>خصومات الموسم الكبرى</h2>
+                        <p>احصل على حزم متكاملة للمبتدئين والاستوديوهات ووفر حتى ٤٠% من التكلفة الإجمالية!</p>
+                    </div>
+                    
+                    <!-- العداد التنازلي التفاعلي -->
+                    <div class="timer-display-box">
+                        <p class="timer-desc">ينتهي العرض الخاص خلال:</p>
+                        <div class="digits-row" id="countdownTimer">
+                            <div class="digit-block">
+                                <span class="digit-value" id="days">00</span>
+                                <span class="digit-lbl">أيام</span>
+                            </div>
+                            <div class="digit-block">
+                                <span class="digit-value" id="hours">00</span>
+                                <span class="digit-lbl">ساعات</span>
+                            </div>
+                            <div class="digit-block">
+                                <span class="digit-value" id="minutes">00</span>
+                                <span class="digit-lbl">دقائق</span>
+                            </div>
+                            <div class="digit-block">
+                                <span class="digit-value" id="seconds">00</span>
+                                <span class="digit-lbl">ثواني</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- حاوية عرض الباقات الحصرية الموفرة -->
+                <div class="bundles-wrapper">
+                    <div class="sub-header text-center">
+                        <h2>باقات التوفير الحصرية</h2>
+                        <p>مجموعات متكاملة تغنيك عن شراء كل قطعة على حدة ووفر أكثر!</p>
+                    </div>
+                    <div class="bundles-flex-grid" id="bundlesGrid">
+                        <!-- تعبأ ديناميكياً بالجافا سكريبت -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!--  ٥. قسم من نحن (About Section)              -->
+        <!-- ========================================== -->
+        <section id="about" class="site-section">
+            <div class="container">
+                <div class="about-us-layout">
+                    <div class="about-text-info">
+                        <span class="mini-section-title">من نحن</span>
+                        <h2>قصتنا وشغفنا بالموسيقى</h2>
+                        <p class="about-p">تأسس متجر <strong>"موسيقاتي"</strong> ليكون بوابتكم المثالية لاستكشاف عالم الفنون. نحن مجموعة من الطلاب والموسيقيين الهواة قمنا ببناء هذا المشروع لتبسيط تجربة اقتناء الآلات والتعرف عليها.</p>
+                        <p class="about-p">نهتم بفحص سلامة الآلات، ودقة دوزان الأوتار، ونلتزم بتقديم التوجيه المناسب لكل شخص يبدأ خطوته الأولى في عالم العزف والغناء.</p>
+                    </div>
+                    <div class="about-visual-info">
+                        <div class="decorated-about-card">
+                            <i class="fa-solid fa-compact-disc spin-vinyl"></i>
+                            <h3>جودة وضمان متميز</h3>
+                            <p>جميع الآلات تخضع للفحص الفني الكامل لضمان جودة الرنين والصوت.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مزايا المتجر الأساسية -->
+                <div class="features-row-layout">
+                    <div class="feature-card-box">
+                        <div class="feat-box-icon"><i class="fa-solid fa-tree"></i></div>
+                        <h3>صناعة ممتازة</h3>
+                        <p>أخشاب مجففة بعناية لإنتاج نغمات ممتازة وعميقة.</p>
+                    </div>
+                    <div class="feature-card-box">
+                        <div class="feat-box-icon"><i class="fa-solid fa-box"></i></div>
+                        <h3>تغليف آمن</h3>
+                        <p>حماية فائقة للآلات لضمان وصولها سليمة تماماً.</p>
+                    </div>
+                    <div class="feature-card-box">
+                        <div class="feat-box-icon"><i class="fa-solid fa-user-graduate"></i></div>
+                        <h3>استشارات مجانية</h3>
+                        <p>نساعدك في اختيار الآلة المناسبة لمستواك وميزانيتك.</p>
+                    </div>
+                </div>
+
+                <!-- بطاقات فريق العمل في المشروع -->
+                <div class="team-block-layout" style="margin-top: 50px;">
+                    <div class="sub-header text-center">
+                        <h2>أعضاء فريق المشروع</h2>
+                    </div>
+                    <div class="team-cards-grid">
+                        <div class="member-profile-card">
+                            <div class="profile-pic">
+                                <i class="fa-solid fa-user-large"></i>
+                            </div>
+                            <h3>خالد أحمد</h3>
+                            <p class="member-position">رئيس فريق العمل ومبرمج الواجهات</p>
+                            <p class="member-description">مسؤول عن بناء هيكلية الصفحة وتطبيق نظام سلة المشتريات.</p>
+                        </div>
+                        <div class="member-profile-card">
+                            <div class="profile-pic" style="background: #a855f7;">
+                                <i class="fa-solid fa-user-large"></i>
+                            </div>
+                            <h3>رامي يوسف</h3>
+                            <p class="member-position">مسؤول المحتوى وتنسيقات الـ CSS</p>
+                            <p class="member-description">مسؤول عن تنسيق الألوان والصور والتأكد من تجاوب الموقع مع الهواتف.</p>
+                        </div>
+                        <div class="member-profile-card">
+                            <div class="profile-pic" style="background: #00bcd4;">
+                                <i class="fa-solid fa-user-large"></i>
+                            </div>
+                            <h3>سارة محمد</h3>
+                            <p class="member-position">مسؤولة الفهرسة والوسائط التفاعلية</p>
+                            <p class="member-description">قامت بجمع بيانات الآلات والمساعدة في برمجة لوحة العزف التفاعلية.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!--  ٦. قسم تواصل معنا (Contact Section)         -->
+        <!-- ========================================== -->
+        <section id="contact" class="site-section">
+            <div class="container">
+                <div class="section-title-wrap text-center">
+                    <h2>تواصل معنا</h2>
+                    <p>يسعدنا تلقي آرائكم واستفساراتكم حول المشروع والموقع، لا تتردد في مراسلتنا.</p>
+                </div>
+
+                <div class="contact-section-split">
+                    <!-- الجانب الأول: معلومات التواصل وقنوات السوشيال ميديا -->
+                    <div class="contact-details-side">
+                        <h3>معلومات الاتصال المباشرة</h3>
+                        
+                        <div class="details-item-row">
+                            <i class="fa-solid fa-map-pin"></i>
+                            <div class="details-item-text">
+                                <strong>عنوان المتجر:</strong>
+                                <p>شارع الجامعة الفني، الرياض، المملكة العربية السعودية</p>
+                            </div>
+                        </div>
+                        <div class="details-item-row">
+                            <i class="fa-solid fa-phone-volume"></i>
+                            <div class="details-item-text">
+                                <strong>الهاتف المباشر:</strong>
+                                <p dir="ltr" style="text-align: right;">+966 50 000 0000</p>
+                            </div>
+                        </div>
+                        <div class="details-item-row">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                            <div class="details-item-text">
+                                <strong>البريد الإلكتروني للدعم:</strong>
+                                <p>contact@museeqaty.com</p>
+                            </div>
+                        </div>
+
+                        <!-- شبكات التواصل الاجتماعي التفاعلية -->
+                        <div class="social-networking-wrap">
+                            <h4>قنوات التواصل الاجتماعي للمتجر</h4>
+                            <div class="social-badge-flex">
+                                <a href="https://instagram.com" target="_blank" class="social-button inst-color" aria-label="Instagram">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </a>
+                                <a href="https://youtube.com" target="_blank" class="social-button yt-color" aria-label="YouTube">
+                                    <i class="fa-brands fa-youtube"></i>
+                                </a>
+                                <a href="https://tiktok.com" target="_blank" class="social-button tk-color" aria-label="TikTok">
+                                    <i class="fa-brands fa-tiktok"></i>
+                                </a>
+                                <a href="https://twitter.com" target="_blank" class="social-button tw-color" aria-label="Twitter">
+                                    <i class="fa-brands fa-x-twitter"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الجانب الثاني: نموذج الاتصال التفاعلي -->
+                    <div class="contact-form-side">
+                        <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                            <div class="input-form-group">
+                                <label for="contactName">الاسم الكامل <span class="required-star">*</span></label>
+                                <input type="text" id="contactName" required placeholder="أدخل اسمك هنا...">
+                            </div>
+                            <div class="input-form-group">
+                                <label for="contactEmail">البريد الإلكتروني <span class="required-star">*</span></label>
+                                <input type="email" id="contactEmail" required placeholder="example@domain.com">
+                            </div>
+                            <div class="input-form-group">
+                                <label for="contactSubject">الموضوع</label>
+                                <input type="text" id="contactSubject" placeholder="ما هو موضوع استفسارك؟">
+                            </div>
+                            <div class="input-form-group">
+                                <label for="contactMessage">تفاصيل الرسالة <span class="required-star">*</span></label>
+                                <textarea id="contactMessage" required rows="4" placeholder="اكتب استفسارك أو اقتراحك بالتفصيل..."></textarea>
+                            </div>
+                            <button type="submit" class="std-btn btn-fill submit-btn-style">
+                                <span>إرسال الرسالة الآن</span> <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                        
+                        <!-- رسالة نجاح الإرسال تظهر ديناميكياً بالـ JS -->
+                        <div class="form-sent-notification" id="formSuccessMessage">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <h4>تم الإرسال بنجاح!</h4>
+                            <p>نشكرك على رسالتك، سيقوم أحد أعضاء الفريق بالرد عليك قريباً.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!--  سلة المشتريات الجانبية (Cart Drawer)        -->
+    <!-- ========================================== -->
+    <div class="cart-background-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-slide-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h3><i class="fa-solid fa-basket-shopping"></i> سلة المشتريات</h3>
+            <button class="close-cart-btn" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <!-- مساحة عرض السلع المضافة -->
+        <div class="cart-items-wrapper" id="cartItemsContainer">
+            <!-- تظهر السلع هنا ديناميكياً، أو تظهر حالة السلة فارغة -->
+            <div class="empty-cart-state" id="cartEmptyState">
+                <i class="fa-solid fa-circle-notch spinner-icon"></i>
+                <p>السلة فارغة حالياً. ابدأ بتصفح المتجر وأضف الآلات المفضلة لديك.</p>
+                <button class="std-btn btn-fill" onclick="toggleCart(); navigateTo('store')">تصفح المتجر</button>
+            </div>
+        </div>
+
+        <!-- الجزء السفلي الفواتير وتطبيق الكوبونات -->
+        <div class="cart-drawer-footer" id="cartFooter">
+            <!-- إدخال كود الخصم -->
+            <div class="coupon-field-wrap">
+                <input type="text" id="couponInput" placeholder="أدخل كود الخصم (مثال: MUSIC20)">
+                <button class="std-btn coupon-apply-btn" onclick="applyCoupon()">تطبيق</button>
+            </div>
+            <!-- رسائل الكوبونات -->
+            <div id="couponMessage" class="coupon-output-msg"></div>
+
+            <!-- تفاصيل الحساب المالي -->
+            <div class="checkout-totals">
+                <div class="calc-row">
+                    <span>المجموع الفرعي:</span>
+                    <span id="cartSubtotal">٠ $</span>
+                </div>
+                <div class="calc-row text-discount" id="cartDiscountRow" style="display: none;">
+                    <span>الخصم المطبق (<span id="couponPercent">0</span>%):</span>
+                    <span id="cartDiscountAmount">-٠ $</span>
+                </div>
+                <div class="calc-row final-total-row">
+                    <span>المجموع الإجمالي:</span>
+                    <span id="cartTotal">٠ $</span>
+                </div>
+            </div>
+            <!-- زر الدفع وإتمام الطلب -->
+            <button class="std-btn btn-fill checkout-submit-btn" onclick="checkoutCart()">
+                <span>إتمام عملية الدفع والشراء</span> <i class="fa-solid fa-credit-card"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق سريع (Toast Notification) يظهر عند إضافة منتج للسلة -->
+    <div class="floating-alert-toast" id="toastNotification">
+        <div class="toast-inner-content">
+            <i class="fa-solid fa-circle-check" id="toastIcon"></i>
+            <span id="toastText">تم إضافة الآلة إلى السلة!</span>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!--  تذييل الصفحة (Footer Section)              -->
+    <!-- ========================================== -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-about-info">
+                <h3>موسيقاتي</h3>
+                <p>مشروع ويب تفاعلي صمم خصيصاً كواجهة لمتجر بيع الآلات الموسيقية وتهيئة وتجهيز الاستوديوهات الاحترافية.</p>
+            </div>
+            <div class="footer-quick-links">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#home" onclick="navigateTo('home', event)">الرئيسية</a></li>
+                    <li><a href="#store" onclick="navigateTo('store', event)">المتجر</a></li>
+                    <li><a href="#gifts" onclick="navigateTo('gifts', event)">الهدايا</a></li>
+                    <li><a href="#offers" onclick="navigateTo('offers', event)">العروض الخاصة</a></li>
+                    <li><a href="#about" onclick="navigateTo('about', event)">من نحن</a></li>
+                </ul>
+            </div>
+            <div class="footer-subscription">
+                <h4>النشرة الفنية البريدية</h4>
+                <p>اشترك معنا لتصلك آخر أخبار وتحديثات مشروعنا التعليمي أولاً بأول.</p>
+                <div class="sub-form-wrap">
+                    <input type="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني">
+                    <button class="std-btn btn-fill" onclick="showToast('شكراً لاشتراكك في النشرة الفنية!')">اشترك</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyrights-bar">
+            <div class="container copyrights-flex">
+                <p>© ٢٠٢٦ مشروع متجر موسيقاتي. جميع الحقوق محفوظة لطلاب مسار تطوير الويب 🎵</p>
+                <div class="payment-card-symbols">
+                    <i class="fa-brands fa-cc-visa" title="Visa"></i>
+                    <i class="fa-brands fa-cc-mastercard" title="Mastercard"></i>
+                    <i class="fa-brands fa-cc-apple-pay" title="Apple Pay"></i>
+                    <i class="fa-brands fa-cc-paypal" title="Paypal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ربط ملف المنطق البرمجي JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
